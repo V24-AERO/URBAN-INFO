@@ -1,0 +1,139 @@
+URBAN INFO - QUICK REFERENCE
+================================
+
+🚀 START APPLICATION
+================================
+Windows:  Double-click run_app.bat
+Mac/Linux: ./run_app.sh
+Manual:   See SETUP_GUIDE.md
+
+
+🔐 LOGIN CREDENTIALS
+================================
+Username    | Password | Role
+------------|----------|--------------------
+muni        | pass     | Municipal Authority
+ward        | pass     | Ward Member  
+contract    | pass     | Contractor
+survey      | pass     | Surveyor
+
+
+📍 ACCESS POINTS
+================================
+Frontend:     http://localhost:3000
+Backend API:  http://localhost:8000
+API Docs:     http://localhost:8000/docs
+
+
+🛠️ MANUAL COMMANDS
+================================
+
+BACKEND:
+  cd backend
+  .\myenv\Scripts\Activate.ps1      (Windows)
+  source myenv/bin/activate         (Mac/Linux)
+  python -m uvicorn main:app --reload --port 8000
+
+FRONTEND:
+  cd frontend
+  npm install                       (First time)
+  npm start
+
+
+📁 KEY FILES
+================================
+Backend:
+  backend/main.py          - 232 lines, all routes
+  backend/auth.py          - JWT & hashing
+  backend/models.py        - Database models
+  backend/requirements.txt  - Dependencies
+
+Frontend:
+  frontend/src/App.js           - Main component
+  frontend/src/components/      - 10 React components
+  frontend/package.json         - NPM config
+
+
+🎯 FEATURES
+================================
+
+Municipal Authority:
+  • Create projects
+  • Assign contractors
+  • View/approve projects
+
+Contractor:
+  • View assigned projects
+  • Upload evidence
+  • Mark completed
+
+Ward Member:
+  • Review projects
+  • Approve/reject
+
+Surveyor:
+  • Update infrastructure
+  • Track conditions
+
+
+🔗 API ENDPOINTS
+================================
+POST   /token                    - Login
+POST   /users/                   - Create user
+GET    /projects/                - List projects
+POST   /projects/                - Create project
+PUT    /projects/{id}/assign     - Assign contractor
+PUT    /projects/{id}/complete   - Mark complete
+POST   /projects/{id}/evidence   - Upload evidence
+PUT    /projects/{id}/approve    - Approve/reject
+GET    /infrastructure/          - List infrastructure
+PUT    /infrastructure/{id}      - Update condition
+
+
+💾 DATABASE
+================================
+Type:     SQLite
+File:     backend/urbaninfo.db
+Auto-created on first run
+Tables:   users, projects, evidence, infrastructure
+
+
+✅ VERIFICATION
+================================
+✓ Backend running: http://localhost:8000/docs returns 200
+✓ Frontend ready: npm start (requires Node.js)
+✓ All code complete and functional
+✓ Database auto-initializes
+✓ Test credentials pre-loaded
+
+
+🔧 TROUBLESHOOTING
+================================
+
+Backend won't start:
+  → Check venv is activated
+  → Run: pip install -r requirements.txt
+  → Check port 8000 is free
+
+Frontend won't start:
+  → Check Node.js installed: node --version
+  → Run: npm install
+  → Check port 3000 is free
+
+Login fails:
+  → Backend running on :8000?
+  → Try: muni / pass
+  → Check browser console
+
+
+📚 DOCUMENTATION
+================================
+Complete Setup:  SETUP_GUIDE.md
+Full Status:     RUN_STATUS.md
+Original Docs:   README.md
+
+
+🎉 YOU'RE ALL SET!
+================================
+All files complete and configured.
+Ready to deploy or customize.
